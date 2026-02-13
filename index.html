@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Page Layout */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Text */
+h1 {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+p {
+    font-size: 1.6rem;
+    color: white;
+}
+
+/* Buttons */
+.btn {
+    padding: 15px 35px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    margin: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff2e63;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: white;
+    color: #ff2e63;
+    position: absolute;
+}
+
+/* Stickman */
+#stickman {
+    position: absolute;
+    bottom: 20%;
+    left: -200px;
+    width: 150px;
+    transition: left 2s ease-in-out;
+}
+
+.message {
+    position: absolute;
+    top: 15%;
+    font-size: 2rem;
+    color: white;
+    opacity: 0;
+    transition: opacity 2s ease;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.showMessage {
+    opacity: 1;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+    <h1>Sorry Babyyyyyyyy ❤️</h1>
+    <p>Will you be my Valentine?</p>
+    <div>
+        <button id="yesBtn" class="btn">Yes 💖</button>
+        <button id="noBtn" class="btn">No 😏</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page hidden">
+    <div class="message" id="loveMsg">
+        I love you sooooooooooooooooooo much aayu ❤️
+    </div>
+
+    <svg id="stickman" viewBox="0 0 200 250">
+        <!-- Head -->
+        <circle cx="100" cy="40" r="25" stroke="white" stroke-width="5" fill="none"/>
+        <!-- Body -->
+        <line x1="100" y1="65" x2="100" y2="150" stroke="white" stroke-width="5"/>
+        
+        <!-- Arms (animated later) -->
+        <line id="leftArm" x1="100" y1="90" x2="60" y2="120" stroke="white" stroke-width="5"/>
+        <line id="rightArm" x1="100" y1="90" x2="140" y2="120" stroke="white" stroke-width="5"/>
+        
+        <!-- Legs -->
+        <line x1="100" y1="150" x2="60" y2="220" stroke="white" stroke-width="5"/>
+        <line x1="100" y1="150" x2="140" y2="220" stroke="white" stroke-width="5"/>
+    </svg>
+</div>
+
+<script>
+
+// NO button movement
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES button click
+document.getElementById("yesBtn").addEventListener("click", () => {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+
+    setTimeout(() => {
+        const stickman = document.getElementById("stickman");
+        stickman.style.left = "50%";
+        stickman.style.transform = "translateX(-50%)";
+
+        // After he reaches center, stretch arms
+        setTimeout(() => {
+            const leftArm = document.getElementById("leftArm");
+            const rightArm = document.getElementById("rightArm");
+
+            leftArm.setAttribute("x2", "-200");
+            rightArm.setAttribute("x2", "400");
+
+            document.getElementById("loveMsg").classList.add("showMessage");
+        }, 2000);
+
+    }, 300);
+});
+
+</script>
+
+</body>
+</html>
